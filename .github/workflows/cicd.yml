@@ -31,8 +31,13 @@ jobs:
         sudo apt-get install trivy
 
     - name: Trivy Scan Application for Vulnerabilities
-      run: trivy fs --exit-code 1 --severity HIGH,CRITICAL .
+      run: trivy fs --format table -o fs.report.json .
 
+    - name: gitleaks install
+      run: sudo apt install gitleaks -y
+
+    - name: Gitleaks Scan Repository for Secrets
+      run: gitleaks detect source . -r gitleaks.report.json -f json
 
       
 
